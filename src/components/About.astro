@@ -1,0 +1,75 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const pillars = [
+	{
+		title: 'Building by doing',
+		copy: 'I learn automation by shipping real, working projects — from first trigger to final handoff — rather than only watching tutorials.',
+	},
+	{
+		title: 'Practical experience',
+		copy: 'My current work covers CRM workflows in GoHighLevel and multi-step process automation built in n8n.',
+	},
+	{
+		title: 'Continuous learning',
+		copy: 'I keep studying automation patterns, integration options and AI tooling so each project gets a cleaner solution than the last.',
+	},
+	{
+		title: 'Problem-solving first',
+		copy: 'I start by mapping the repetitive steps in a process, then design the smallest reliable workflow that removes them.',
+	},
+];
+---
+
+<section
+	id="about"
+	class="section-glow relative isolate overflow-hidden border-t border-line/60 py-20 md:py-28"
+>
+	<div
+		class="texture-halftone texture-fade-edges pointer-events-none absolute inset-0 -z-10 opacity-[0.05]"
+		aria-hidden="true"
+	></div>
+
+	<div class="shell relative grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-20">
+		<div>
+			<SectionHeading
+				eyebrow="About me"
+				title="An aspiring automation professional who learns by building."
+				description="I am currently focused on becoming an AI Automation Specialist and Automation Virtual Assistant. My approach is hands-on: pick a real operational problem, map it, and automate it with the tools businesses actually run on."
+			/>
+
+			<div class="mt-8 flex flex-wrap gap-2">
+				{
+					['Learning in public', 'Project-driven', 'Detail-oriented'].map((tag) => (
+						<span class="rounded-full border border-line bg-ink-850/70 px-3 py-1.5 text-xs text-mist/55">
+							{tag}
+						</span>
+					))
+				}
+			</div>
+		</div>
+
+		<ul class="grid gap-px overflow-hidden rounded-2xl border border-line bg-line/70 sm:grid-cols-2">
+			{
+				pillars.map((pillar, index) => (
+					<li
+						class="group bg-ink-900/90 p-6 transition-[background-color,box-shadow] duration-300 hover:bg-ink-850/90 hover:shadow-[inset_2px_0_0_0_rgba(69,230,242,0.55)]"
+						data-reveal
+						style={`--reveal-delay:${index * 60}ms`}
+					>
+						<h3 class="flex items-start gap-3 text-[0.9375rem] font-semibold text-mist">
+							<span
+								class="mt-1.5 size-1.5 shrink-0 rounded-full bg-accent/80 transition-shadow duration-300 group-hover:shadow-[0_0_10px_rgba(69,230,242,0.9)]"
+								aria-hidden="true"
+							/>
+							{pillar.title}
+						</h3>
+						<p class="mt-3 text-[0.8125rem] leading-relaxed text-mist/55">
+							{pillar.copy}
+						</p>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

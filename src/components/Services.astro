@@ -1,0 +1,110 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const services = [
+	{
+		title: 'Workflow Automation',
+		copy: 'Connecting apps and steps so routine processes run on their own instead of depending on someone remembering to do them.',
+		icon: 'M4 4h5v5H4z M15 4h5v5h-5z M15 15h5v5h-5z M4 15h5v5H4z M9 6.5h6 M17.5 9v6 M6.5 9v6',
+	},
+	{
+		title: 'CRM Management',
+		copy: 'Keeping pipelines, contact records and follow-up tasks tidy so nothing slips between stages.',
+		icon: 'M4 5h16v6H4z M4 14h16v6H4z M8 8h.01 M8 17h.01',
+	},
+	{
+		title: 'Lead Management & Qualification',
+		copy: 'Structuring how enquiries are captured, sorted and routed so the right leads reach the right person.',
+		icon: 'M4 5h16l-6 7v6l-4 2v-8L4 5Z',
+	},
+	{
+		title: 'Email Automation',
+		copy: 'Designing triggered email sequences for onboarding, reminders and follow-ups that stay consistent without manual sending.',
+		icon: 'M3 6h18v12H3z M3.5 6.8 12 13l8.5-6.2',
+	},
+	{
+		title: 'Administrative Support',
+		copy: 'Handling the repetitive day-to-day tasks — data entry, document prep and list upkeep — that slow a team down.',
+		icon: 'M9 4h6v3H9z M6 7h12v13H6z M9 12h6 M9 15.5h4',
+	},
+];
+
+const notes = [
+	'Automation scope is confirmed with you before any build begins.',
+	'Workflows are documented so they can be maintained later.',
+];
+---
+
+<section
+	id="services"
+	class="section-glow relative isolate overflow-hidden border-t border-line/60 py-20 md:py-28"
+>
+	<div class="shell">
+		<div class="flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+			<SectionHeading
+				eyebrow="Services"
+				title="What I can help you automate."
+				description="A practical set of services built around the repetitive work that slows small teams down. Each one starts with understanding the process, not with a tool."
+			/>
+		</div>
+
+		<ul class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{
+				services.map((service, index) => (
+				<li
+					class="panel group relative flex flex-col p-6"
+					data-reveal
+					style={`--reveal-delay:${index * 60}ms`}
+				>
+					<div class="flex items-start justify-between gap-4">
+						<span
+							class="grid size-10 place-items-center rounded-lg border border-line bg-ink-800/80 transition-all duration-300 group-hover:border-accent/50 group-hover:bg-accent/10 group-hover:shadow-[0_0_22px_-6px_rgba(69,230,242,0.7)]"
+						>
+								<svg
+									class="size-5 text-accent"
+									viewBox="0 0 24 24"
+									fill="none"
+									stroke="currentColor"
+									stroke-width="1.5"
+									stroke-linecap="round"
+									stroke-linejoin="round"
+									aria-hidden="true"
+								>
+									<path d={service.icon} />
+								</svg>
+							</span>
+							<span class="font-mono text-[0.6875rem] tracking-widest text-mist/25">
+								{String(index + 1).padStart(2, '0')}
+							</span>
+						</div>
+
+						<h3 class="mt-5 text-[0.9375rem] font-semibold text-mist">
+							{service.title}
+						</h3>
+						<p class="mt-2.5 text-[0.8125rem] leading-relaxed text-mist/55">
+							{service.copy}
+						</p>
+					</li>
+				))
+			}
+
+			<li
+				class="flex flex-col justify-center rounded-2xl border border-dashed border-line/80 p-6"
+			>
+				<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+					How I work
+				</p>
+				<ul class="mt-4 space-y-3">
+					{
+						notes.map((note) => (
+							<li class="flex gap-3 text-[0.8125rem] leading-relaxed text-mist/60">
+								<span class="mt-1.5 size-1 shrink-0 rounded-full bg-accent/70" aria-hidden="true" />
+								{note}
+							</li>
+						))
+					}
+				</ul>
+			</li>
+		</ul>
+	</div>
+</section>

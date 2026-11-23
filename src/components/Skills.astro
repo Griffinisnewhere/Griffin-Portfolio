@@ -1,0 +1,59 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const tools = [
+	{ name: 'n8n', logo: '/images/logos/n8n.svg' },
+	{ name: 'Make.com', logo: '/images/logos/make.svg' },
+	{ name: 'GoHighLevel', logo: '/images/logos/gohighlevel.svg' },
+	{ name: 'Zapier', logo: '/images/logos/zapier.svg' },
+	{ name: 'Canva', logo: '/images/logos/canva.svg' },
+	{ name: 'AutoCAD', logo: '/images/logos/autocad.svg' },
+	{ name: 'Google Workspace', logo: '/images/logos/google-workspace.svg' },
+	{ name: 'AI Tools' },
+];
+---
+
+<section id="skills" class="relative border-t border-line/60 py-20 md:py-28">
+	<div class="shell grid gap-12 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.35fr)] lg:gap-16">
+		<div>
+			<SectionHeading
+				eyebrow="Skills & Tools"
+				title="The stack I work with."
+				description="A focused toolset for building and maintaining automation across business operations."
+			/>
+		</div>
+
+		<ul class="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4">
+			{
+				tools.map((tool, index) => (
+					<li
+						class="group flex flex-col items-center gap-3 rounded-xl border border-line/70 bg-ink-900/60 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-accent/40 hover:bg-ink-850/80 hover:shadow-[0_0_32px_-12px_rgba(69,230,242,0.45)]"
+						data-reveal
+						style={`--reveal-delay:${index * 45}ms`}
+					>
+						<span class="grid h-10 w-full place-items-center">
+							{tool.logo ? (
+								<img
+									src={tool.logo}
+									alt={`${tool.name} logo`}
+									loading="lazy"
+									decoding="async"
+									class="max-h-9 w-auto max-w-[85%] object-contain transition duration-300 group-hover:brightness-110"
+								/>
+							) : (
+								<span
+									class="text-[0.625rem] font-bold tracking-[0.2em] text-accent/70 uppercase"
+								>
+									AI
+								</span>
+							)}
+						</span>
+						<span class="text-center text-[0.75rem] font-medium text-mist/70 transition-colors duration-300 group-hover:text-mist">
+							{tool.name}
+						</span>
+					</li>
+				))
+			}
+		</ul>
+	</div>
+</section>

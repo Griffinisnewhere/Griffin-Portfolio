@@ -1,0 +1,28 @@
+---
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-line/70 bg-ink-950">
+	<div class="shell flex flex-col gap-6 py-10 md:flex-row md:items-center md:justify-between">
+		<div class="flex items-center gap-3">
+			<span
+				class="grid size-8 place-items-center rounded-md border border-line bg-ink-850 text-[0.625rem] font-bold text-accent"
+			>
+				AI
+			</span>
+			<p class="text-[0.8125rem] text-mist/55">
+				<span class="font-medium text-mist">AI Automation Specialist</span>
+				<span class="mx-2 text-mist/20">/</span>
+				Automation Virtual Assistant
+			</p>
+		</div>
+
+		<div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[0.75rem] text-mist/40">
+			<a href="#top" class="transition-colors duration-300 hover:text-accent">Back to top</a>
+			<span class="hidden text-mist/15 sm:inline" aria-hidden="true">·</span>
+			<span>© {year} All rights reserved.</span>
+			<span class="hidden text-mist/15 sm:inline" aria-hidden="true">·</span>
+			<span class="text-mist/30">Built with Astro &amp; Tailwind CSS</span>
+		</div>
+	</div>
+</footer>

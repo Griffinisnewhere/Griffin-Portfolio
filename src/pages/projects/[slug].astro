@@ -1,0 +1,298 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Nav from '../../components/Nav.astro';
+import Footer from '../../components/Footer.astro';
+import CaseStudySection from '../../components/CaseStudySection.astro';
+import ProcessDiagram from '../../components/ProcessDiagram.astro';
+import ScreenshotGallery from '../../components/ScreenshotGallery.astro';
+import { projects } from '../../data/projects';
+import type { Project } from '../../data/projects';
+
+export function getStaticPaths() {
+	return projects.map((project) => ({
+		params: { slug: project.slug },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props as { project: Project };
+
+const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+const nextProject = projects[(currentIndex + 1) % projects.length];
+const previousProject = projects[(currentIndex - 1 + projects.length) % projects.length];
+---
+
+<BaseLayout
+	title={`${project.title} — Case Study`}
+	description={project.summary}
+>
+	<Nav basePath="/" />
+
+	<main id="main">
+		<article class="relative isolate">
+			<header class="case-hero relative border-b border-line/60">
+				<div class="shell py-12 md:py-16">
+					<a
+						href="/#projects"
+						class="group inline-flex cursor-pointer items-center gap-2.5 rounded-full border border-accent/25 bg-ink-850/80 px-5 py-3 text-base font-medium text-mist transition duration-300 ease-out hover:-translate-x-0.5 hover:border-accent/60 hover:bg-ink-800/90 hover:text-white hover:shadow-[0_0_36px_-10px_rgba(69,230,242,0.55)] sm:px-6 sm:py-3.5 sm:text-[1.0625rem]"
+					>
+						<svg
+							class="size-4 shrink-0 text-accent transition-transform duration-300 group-hover:-translate-x-1"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg
+						>
+						Back to Projects
+					</a>
+
+					<p class="eyebrow mt-10">{project.platform} · {project.category}</p>
+
+					<h1
+						class="mt-5 max-w-3xl text-3xl font-semibold tracking-[-0.025em] break-words sm:text-4xl lg:text-[3rem]"
+					>
+						{project.title}
+					</h1>
+
+					<p class="mt-5 max-w-2xl text-[0.9375rem] leading-relaxed text-mist/60 sm:text-lg">
+						{project.introduction}
+					</p>
+
+					<div class="mt-8 flex flex-wrap items-center gap-2">
+						<span
+							class="rounded-full border border-line bg-ink-850/70 px-3 py-1.5 text-[0.6875rem] text-mist/55"
+						>
+							Demonstration project
+						</span>
+						{
+							project.tools.slice(0, 3).map((tool) => (
+								<span
+									class="rounded-full border border-line bg-ink-850/70 px-3 py-1.5 text-[0.6875rem] text-mist/55"
+								>
+									{tool}
+								</span>
+							))
+						}
+					</div>
+				</div>
+			</header>
+
+			<!-- Body -->
+			<div class="shell max-w-4xl py-16 md:py-20">
+				<div class="space-y-16 md:space-y-20">
+					<CaseStudySection index="01" title="The problem" id="problem">
+						<p class="text-[0.9375rem] leading-relaxed text-mist/60">
+							{project.problem}
+						</p>
+					</CaseStudySection>
+
+					<CaseStudySection index="02" title="The automation solution" id="solution">
+						<p class="text-[0.9375rem] leading-relaxed text-mist/60">
+							{project.solution}
+						</p>
+					</CaseStudySection>
+
+					<CaseStudySection index="03" title="How the workflow operates" id="workflow">
+						<p class="text-[0.875rem] leading-relaxed text-mist/50">
+							The build follows a linear sequence. Each step has a single
+							responsibility, which keeps the workflow readable and easy to change.
+						</p>
+						<ProcessDiagram steps={project.steps} />
+					</CaseStudySection>
+
+					<CaseStudySection index="04" title="Technologies & tools" id="tools">
+						<ul class="mt-2 flex flex-wrap gap-2">
+							{
+								project.tools.map((tool) => (
+									<li class="rounded-lg border border-line bg-ink-900/70 px-3 py-2 text-[0.8125rem] text-mist/65">
+										{tool}
+									</li>
+								))
+							}
+						</ul>
+					</CaseStudySection>
+
+					<CaseStudySection index="05" title="Screenshots" id="screenshots">
+						<ScreenshotGallery screenshots={project.screenshots} />
+					</CaseStudySection>
+
+					<CaseStudySection index="06" title="Testing & demonstrated functionality" id="testing">
+						<div class="grid gap-8 sm:grid-cols-2">
+							<div>
+								<h3 class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+									What the build demonstrates
+								</h3>
+								<ul class="mt-4 space-y-3">
+									{
+										project.demonstrates.map((item) => (
+											<li class="flex gap-3 text-[0.875rem] leading-relaxed text-mist/60">
+												<span
+													class="mt-0.5 grid size-4 shrink-0 place-items-center rounded-full border border-accent/40 text-accent"
+													aria-hidden="true"
+												>
+													<svg
+														class="size-2.5"
+														viewBox="0 0 24 24"
+														fill="none"
+														stroke="currentColor"
+														stroke-width="3"
+														stroke-linecap="round"
+														stroke-linejoin="round"
+													>
+														<path d="m5 13 4 4L19 7" />
+													</svg>
+												</span>
+												{item}
+											</li>
+										))
+									}
+								</ul>
+							</div>
+
+							<div>
+								<h3 class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+									Verification status
+								</h3>
+								<ul class="mt-4 space-y-3">
+									{
+										project.verification.map((item) => (
+											<li class="flex gap-3 text-[0.875rem] leading-relaxed text-mist/55">
+												<span
+													class="mt-2 size-1.5 shrink-0 rounded-full bg-mist/25"
+													aria-hidden="true"
+												/>
+												{item}
+											</li>
+										))
+									}
+								</ul>
+								<p class="mt-4 text-[0.6875rem] leading-relaxed text-mist/35">
+									No automated test suite is included. Verification notes are added
+									as each build is documented.
+								</p>
+							</div>
+						</div>
+					</CaseStudySection>
+
+					<CaseStudySection index="07" title="Key takeaways & limitations" id="takeaways">
+						<div class="grid gap-8 sm:grid-cols-2">
+							<div>
+								<h3 class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+									Key takeaways
+								</h3>
+								<ul class="mt-4 space-y-3">
+									{
+										project.takeaways.map((item) => (
+											<li class="flex gap-3 text-[0.875rem] leading-relaxed text-mist/60">
+												<span
+													class="mt-2 size-1.5 shrink-0 rounded-full bg-accent/70"
+													aria-hidden="true"
+												/>
+												{item}
+											</li>
+										))
+									}
+								</ul>
+							</div>
+
+							<div>
+								<h3 class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+									Limitations
+								</h3>
+								<ul class="mt-4 space-y-3">
+									{
+										project.limitations.map((item) => (
+											<li class="flex gap-3 text-[0.875rem] leading-relaxed text-mist/55">
+												<span
+													class="mt-2 size-1.5 shrink-0 rounded-full bg-mist/20"
+													aria-hidden="true"
+												/>
+												{item}
+											</li>
+										))
+									}
+								</ul>
+							</div>
+						</div>
+					</CaseStudySection>
+				</div>
+
+				<!-- Footer navigation -->
+				<nav
+					aria-label="Project navigation"
+					class="mt-16 grid gap-3 border-t border-line/70 pt-8 sm:grid-cols-2"
+				>
+					<a
+						href={`/projects/${previousProject.slug}`}
+						class="panel group flex flex-col gap-1 p-5"
+					>
+						<span class="text-[0.625rem] tracking-[0.16em] text-mist/35 uppercase">
+							Previous project
+						</span>
+						<span
+							class="flex items-center gap-2 text-[0.875rem] font-medium text-mist transition-colors duration-300 group-hover:text-accent"
+						>
+							<svg
+								class="size-3.5"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg
+							>
+							{previousProject.title}
+						</span>
+					</a>
+
+					<a
+						href={`/projects/${nextProject.slug}`}
+						class="panel group flex flex-col gap-1 p-5 sm:items-end sm:text-right"
+					>
+						<span class="text-[0.625rem] tracking-[0.16em] text-mist/35 uppercase">
+							Next project
+						</span>
+						<span
+							class="flex items-center gap-2 text-[0.875rem] font-medium text-mist transition-colors duration-300 group-hover:text-accent"
+						>
+							{nextProject.title}
+							<svg
+								class="size-3.5"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+							>
+						</span>
+					</a>
+				</nav>
+
+				<div class="mt-8 flex flex-col gap-3 sm:flex-row">
+					<a href="/#projects" class="btn btn-ghost">
+						<svg
+							class="size-4"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							stroke-width="2"
+							stroke-linecap="round"
+							stroke-linejoin="round"
+							aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"></path></svg
+						>
+						Back to all projects
+					</a>
+					<a href="/#contact" class="btn btn-primary">Discuss a similar build</a>
+				</div>
+			</div>
+		</article>
+	</main>
+
+	<Footer />
+</BaseLayout>

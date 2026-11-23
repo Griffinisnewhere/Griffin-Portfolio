@@ -1,0 +1,113 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const email = 'griffin.dwight.ande@gmail.com';
+
+const socials = [
+	{ label: 'LinkedIn', handle: 'https://www.linkedin.com/in/griffin-dwight-ande-5b9a82418/', href: '#' },
+	{ label: 'GitHub', handle: 'https://github.com/Griffinisnewhere', href: '#' },
+];
+---
+
+<section
+	id="contact"
+	class="relative isolate overflow-hidden border-t border-line/60 py-20 md:py-28"
+>
+	<div
+		class="texture-halftone texture-fade-edges pointer-events-none absolute inset-0 -z-10 opacity-[0.05]"
+		aria-hidden="true"
+	></div>
+	<div
+		class="pointer-events-none absolute inset-x-0 top-0 -z-10 h-64 bg-[radial-gradient(50%_100%_at_50%_0%,rgba(69,230,242,0.08),transparent_75%)]"
+		aria-hidden="true"
+	></div>
+
+	<div class="shell">
+		<div class="panel overflow-hidden" data-reveal>
+			<div class="grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:p-14">
+				<div>
+					<SectionHeading
+						eyebrow="Contact"
+						title="Let's talk about what you want to automate."
+						description="Tell me which task keeps repeating in your business, and I will come back with a practical way to automate it. If you are hiring or collaborating on automation work, this is the place to start."
+					/>
+
+					<div class="mt-8">
+						<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+							Email
+						</p>
+						<a
+							href={`mailto:${email}`}
+							class="group mt-2 inline-flex items-center gap-2 text-lg font-medium text-mist transition-colors duration-300 hover:text-accent focus-visible:text-accent sm:text-xl"
+						>
+							{email}
+							<svg
+								class="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+								viewBox="0 0 24 24"
+								fill="none"
+								stroke="currentColor"
+								stroke-width="2"
+								stroke-linecap="round"
+								stroke-linejoin="round"
+								aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+							>
+						</a>
+						<p class="mt-2 text-xs text-mist/35">
+							
+						</p>
+					</div>
+
+					<div class="mt-9 flex flex-col gap-3 sm:flex-row">
+						<a href={`mailto:${email}`} class="btn btn-primary">
+							Send an email
+						</a>
+						<a href="#projects" class="btn btn-ghost">See my projects</a>
+					</div>
+				</div>
+
+				<div class="lg:border-l lg:border-line/70 lg:pl-12">
+					<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+						Elsewhere
+					</p>
+					<ul class="mt-4 divide-y divide-line/70">
+						{
+							socials.map((social) => (
+								<li>
+									<a
+										href={social.href}
+										class="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:text-mist"
+										aria-label={`${social.label} — placeholder link`}
+									>
+										<span>
+											<span class="block text-[0.875rem] font-medium text-mist">
+												{social.label}
+											</span>
+											<span class="mt-0.5 block text-[0.75rem] text-mist/45">
+												{social.handle}
+											</span>
+										</span>
+										<span class="text-mist/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
+											<svg
+												class="size-4"
+												viewBox="0 0 24 24"
+												fill="none"
+												stroke="currentColor"
+												stroke-width="1.8"
+												stroke-linecap="round"
+												stroke-linejoin="round"
+												aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg
+											>
+										</span>
+									</a>
+								</li>
+							))
+						}
+					</ul>
+					<p class="mt-5 text-xs leading-relaxed text-mist/30">
+						 
+					</p>
+				</div>
+			</div>
+		</div>
+	</div>
+</section>

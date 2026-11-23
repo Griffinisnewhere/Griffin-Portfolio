@@ -1,0 +1,115 @@
+---
+import '../styles/global.css';
+
+interface Props {
+	title: string;
+	description: string;
+}
+
+const { title, description } = Astro.props;
+const origin = Astro.site ?? new URL('http://localhost:4321');
+const canonical = new URL(Astro.url.pathname, origin).href;
+---
+
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<link rel="canonical" href={canonical} />
+
+		<meta name="theme-color" content="#07080a" />
+		<meta name="color-scheme" content="dark" />
+
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta name="twitter:card" content="summary_large_image" />
+
+		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+		<link rel="icon" href="/favicon.ico" />
+
+		<script>
+			document.documentElement.classList.add('reveal-ready');
+		</script>
+	</head>
+
+	<body class="min-h-screen bg-ink-950 text-mist/75">
+		<a class="skip-link" href="#main">Skip to content</a>
+
+		<slot />
+
+		<script>
+			const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+			/* ---------- One-shot scroll reveals ---------- */
+			const revealEls = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+
+			if (revealEls.length) {
+				if (reduceMotion.matches || !('IntersectionObserver' in window)) {
+					revealEls.forEach((el) => el.classList.add('is-visible'));
+				} else {
+					const revealObserver = new IntersectionObserver(
+						(entries) => {
+							for (const entry of entries) {
+								if (entry.isIntersecting) {
+									entry.target.classList.add('is-visible');
+									revealObserver.unobserve(entry.target);
+								}
+							}
+						},
+						{ rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+					);
+
+					revealEls.forEach((el) => revealObserver.observe(el));
+				}
+			}
+
+			/* ---------- Active navigation section ---------- */
+			const navLinks = Array.from(document.querySelectorAll<HTMLElement>('.nav-link'));
+			const navSections = navLinks
+				.map((link) => document.querySelector<HTMLElement>(link.getAttribute('href') ?? ''))
+				.filter((el): el is HTMLElement => Boolean(el));
+
+			if (navSections.length && 'IntersectionObserver' in window) {
+				const setActive = (id: string) => {
+					for (const link of navLinks) {
+						const isActive = link.getAttribute('href') === `#${id}`;
+						link.classList.toggle('is-active', isActive);
+						if (isActive) {
+							link.setAttribute('aria-current', 'true');
+						} else {
+							link.removeAttribute('aria-current');
+						}
+					}
+				};
+
+				const navObserver = new IntersectionObserver(
+					(entries) => {
+						for (const entry of entries) {
+							if (entry.isIntersecting) {
+								setActive(entry.target.id);
+							}
+						}
+					},
+					{ rootMargin: '-45% 0px -50% 0px', threshold: 0 },
+				);
+
+				navSections.forEach((section) => navObserver.observe(section));
+			}
+
+			/* ---------- Cursor-position lighting on project cards ---------- */
+			document.querySelectorAll<HTMLElement>('.project-card').forEach((card) => {
+				card.addEventListener('pointermove', (event) => {
+					const rect = card.getBoundingClientRect();
+					card.style.setProperty('--mx', `${(event.clientX - rect.left).toFixed(0)}px`);
+					card.style.setProperty('--my', `${(event.clientY - rect.top).toFixed(0)}px`);
+				});
+			});
+		</script>
+	</body>
+</html>

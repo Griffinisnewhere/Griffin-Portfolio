@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import About from '../components/About.astro';
+import Services from '../components/Services.astro';
+import Projects from '../components/Projects.astro';
+import Skills from '../components/Skills.astro';
+import Contact from '../components/Contact.astro';
+import Footer from '../components/Footer.astro';
+
+const description =
+	'Portfolio of an aspiring AI Automation Specialist and Automation Virtual Assistant building CRM, lead and workflow automation projects with GoHighLevel and n8n.';
+---
+
+<BaseLayout
+	title="AI Automation Specialist & Automation Virtual Assistant"
+	description={description}
+>
+	<Nav />
+	<main id="main">
+		<Hero />
+		<About />
+		<Services />
+		<Projects />
+		<Skills />
+		<Contact />
+	</main>
+	<Footer />
+</BaseLayout>

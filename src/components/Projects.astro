@@ -1,0 +1,38 @@
+---
+import SectionHeading from './SectionHeading.astro';
+import ProjectCard from './ProjectCard.astro';
+import { projects } from '../data/projects';
+---
+
+<section
+	id="projects"
+	class="relative isolate overflow-hidden border-t border-line/60 py-20 md:py-28"
+>
+	<div
+		class="texture-halftone texture-fade-edges pointer-events-none absolute inset-0 -z-10 opacity-[0.04]"
+		aria-hidden="true"
+	></div>
+
+	<div class="shell">
+		<div class="flex flex-col gap-8 lg:flex-row lg:items-end lg:justify-between">
+			<SectionHeading
+				eyebrow="Projects"
+				title="Selected practice builds."
+				description="These are practice and portfolio projects I am currently building to demonstrate how I approach automation. Workflow details are being documented as each build matures."
+			/>
+			<p
+				class="max-w-xs text-[0.6875rem] leading-relaxed tracking-wide text-mist/40 uppercase"
+			>
+				No client results or metrics are claimed on this page.
+			</p>
+		</div>
+
+		<ul class="mt-12 grid gap-4 md:grid-cols-2">
+			{
+				projects.map((project, index) => (
+					<ProjectCard project={project} index={index} />
+				))
+			}
+		</ul>
+	</div>
+</section>
