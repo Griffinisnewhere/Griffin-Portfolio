@@ -15,6 +15,9 @@
   --color-mist: #e9eff5;
   --color-accent: #45e6f2;
   --color-accent-soft: #9df4fb;
+  --color-obsidian: #0a0d14;
+  --color-navy: #0d1321;
+  --color-cyan: #00d2ff;
 }
 
 @layer base {
@@ -1521,5 +1524,93 @@
   mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
   -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 92%);
   pointer-events: none;
+}
+
+/* =========================================================
+   Hero — cyan gradient text
+   ========================================================= */
+.text-gradient-cyan {
+  background: linear-gradient(
+    120deg,
+    #fff 20%,
+    #00d2ff 60%,
+    #008fbb 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* =========================================================
+   Hero — glassmorphic feature card
+   ========================================================= */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border: 1px solid color-mix(in oklab, var(--color-cyan) 25%, transparent);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(255, 255, 255, 0.06),
+      rgba(0, 210, 255, 0.04)
+    );
+  box-shadow:
+    0 24px 48px -20px rgba(0, 0, 0, 0.7),
+    0 0 30px rgba(0, 210, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+}
+
+/* =========================================================
+   Hero — floating neural nodes & connections
+   ========================================================= */
+@keyframes neural-float {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  33% {
+    transform: translate3d(-8px, -6px, 0);
+  }
+  66% {
+    transform: translate3d(4px, 8px, 0);
+  }
+}
+
+@keyframes neural-pulse {
+  0%,
+  100% {
+    opacity: 0.4;
+    transform: scaleX(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scaleX(1.3);
+  }
+}
+
+.neural-node {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.neural-connection {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* =========================================================
+   Hero — reduced motion overrides for new animations
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .neural-node,
+  .neural-connection {
+    animation: none !important;
+    opacity: 0.3 !important;
+    transform: none !important;
+  }
 }
 

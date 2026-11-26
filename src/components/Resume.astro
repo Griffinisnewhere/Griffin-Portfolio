@@ -1,0 +1,57 @@
+---
+import SectionHeading from './SectionHeading.astro';
+
+const resumeUrl = '/resume/Griffin-Dwight-Ande-Resume.pdf.pdf';
+---
+
+<section
+	id="resume"
+	class="section-glow relative isolate overflow-hidden border-t border-line/60 py-20 md:py-28"
+>
+	<div
+		class="texture-halftone texture-fade-edges pointer-events-none absolute inset-0 -z-10 opacity-[0.04]"
+		aria-hidden="true"
+	></div>
+
+	<div class="shell">
+		<div class="flex flex-col items-center text-center max-w-[520px] mx-auto" data-reveal>
+			<SectionHeading
+				eyebrow="PROFESSIONAL BACKGROUND"
+				title="A little more about my experience."
+				description="Explore my background, technical skills, projects, and the tools I use to build smarter workflows and digital solutions."
+			/>
+
+			<div class="flex flex-col sm:flex-row gap-4 mt-8">
+				<a
+					href={resumeUrl}
+					download="Griffin-Dwight-Ande-Resume.pdf"
+					class="btn btn-primary flex items-center justify-center gap-2.5 px-8 py-4 text-[0.9rem] font-semibold rounded-xl shadow-[0_0_24px_rgba(0,210,255,0.4)] hover:shadow-[0_0_40px_rgba(0,210,255,0.6)] transition-shadow duration-300 group"
+				>
+					<svg
+						class="size-4 group-hover:translate-x-1 transition-transform"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					><path d="M12 14v6M5 17l7-7 7 7M12 14l0-6"/></svg>
+					↓ Download Resume (PDF)
+				</a>
+				<a
+					href={resumeUrl}
+					target="_blank"
+					rel="noopener noreferrer"
+					class="btn btn-ghost flex items-center justify-center gap-2.5 px-8 py-4 text-[0.9rem] font-semibold rounded-xl border-[#00D2FF]/30 hover:border-[#00D2FF]/60 hover:text-[#00D2FF] transition-all duration-300 group"
+				>
+					View Resume
+					<svg
+						class="size-4 group-hover:translate-x-1 transition-transform"
+						fill="none"
+						stroke="currentColor"
+						stroke-width="2"
+						viewBox="0 0 24 24"
+					><path d="M10 13h5M12 3v10"/></svg>
+				</a>
+			</div>
+		</div>
+	</div>
+</section>

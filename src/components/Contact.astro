@@ -1,11 +1,23 @@
 ---
-import SectionHeading from './SectionHeading.astro';
-
 const email = 'griffin.dwight.ande@gmail.com';
 
+const labelClass =
+	'text-[0.625rem] font-medium tracking-[0.14em] text-mist/45 uppercase';
+
+const fieldClass =
+	'mt-1.5 w-full rounded-lg border border-line bg-ink-950/60 px-3.5 py-2.5 text-[0.75rem] text-mist transition-colors duration-200 placeholder:text-mist/25 focus:border-accent/60 focus:outline-none focus:ring-2 focus:ring-accent/20';
+
 const socials = [
-	{ label: 'LinkedIn', handle: 'https://www.linkedin.com/in/griffin-dwight-ande-5b9a82418/', href: '#' },
-	{ label: 'GitHub', handle: 'https://github.com/Griffinisnewhere', href: '#' },
+	{
+		label: 'LinkedIn',
+		handle: 'https://www.linkedin.com/in/griffin-dwight-ande-5b9a82418/',
+		href: 'https://www.linkedin.com/in/griffin-dwight-ande-5b9a82418/',
+	},
+	{
+		label: 'GitHub',
+		handle: 'https://github.com/Griffinisnewhere',
+		href: 'https://github.com/Griffinisnewhere',
+	},
 ];
 ---
 
@@ -23,26 +35,158 @@ const socials = [
 	></div>
 
 	<div class="shell">
-		<div class="panel overflow-hidden" data-reveal>
-			<div class="grid gap-10 p-7 sm:p-10 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16 lg:p-14">
-				<div>
-					<SectionHeading
-						eyebrow="Contact"
-						title="Let's talk about what you want to automate."
-						description="Tell me which task keeps repeating in your business, and I will come back with a practical way to automate it. If you are hiring or collaborating on automation work, this is the place to start."
-					/>
+		<div
+			class="grid items-start gap-12 lg:grid-cols-[minmax(0,40fr)_minmax(0,60fr)] lg:gap-20"
+			data-reveal
+		>
+			<!-- Left: oversized headline -->
+			<div class="min-w-0">
+				<p class="eyebrow">CONTACT</p>
 
-					<div class="mt-8">
-						<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
+				<h2
+					class="mt-6 w-full text-[clamp(2.25rem,4.6vw,4rem)] leading-[0.85] font-black tracking-[-0.03em] text-mist uppercase"
+				>
+					<span class="block">Let's</span>
+					<span class="block">Build</span>
+					<span class="block">Something</span>
+					<span class="block text-gradient-cyan">Smarter.</span>
+				</h2>
+
+				<p class="mt-8 max-w-sm text-[0.875rem] leading-relaxed text-mist/55">
+					Have a project in mind? Let's discuss how automation can simplify your workflow
+					and help your business work smarter.
+				</p>
+			</div>
+
+			<!-- Right: form + contact info -->
+			<div class="min-w-0">
+				<p class="text-[0.625rem] font-medium tracking-[0.14em] text-accent/80 uppercase">
+					PROJECT INQUIRY
+				</p>
+				<h3 class="mt-2 text-[1.125rem] font-semibold tracking-[-0.01em] text-mist">
+					What would you like to automate?
+				</h3>
+				<p class="mt-2 max-w-xl text-[0.8125rem] leading-relaxed text-mist/55">
+					Describe your workflow, business challenge, or project. I'll get back to you with a
+					practical approach.
+				</p>
+
+				<div
+					data-form-success
+					role="status"
+					class="mt-4 hidden rounded-lg border border-accent/30 bg-accent/10 px-3.5 py-2.5 text-xs text-mist"
+				>
+					Thanks — your inquiry has been sent. I'll get back to you at the email you
+					provided.
+				</div>
+				<div
+					data-form-error
+					role="alert"
+					class="mt-4 hidden rounded-lg border border-red-500/30 bg-red-500/10 px-3.5 py-2.5 text-xs text-mist"
+				>
+					Something went wrong and the message wasn't sent. Please try again, or email me
+					directly.
+				</div>
+
+				<form
+					name="project-inquiry"
+					method="POST"
+					data-netlify="true"
+					netlify-honeypot="bot-field"
+					class="mt-6 grid gap-4 sm:grid-cols-2"
+				>
+					<input type="hidden" name="form-name" value="project-inquiry" />
+
+					<p class="hidden">
+						<label>
+							Don't fill this out if you're human:
+							<input name="bot-field" tabindex="-1" autocomplete="off" />
+						</label>
+					</p>
+
+					<div>
+						<label for="inquiry-name" class={labelClass}>Name</label>
+						<input
+							id="inquiry-name"
+							name="name"
+							type="text"
+							required
+							autocomplete="name"
+							placeholder="Your name"
+							class={fieldClass}
+						/>
+					</div>
+
+					<div>
+						<label for="inquiry-email" class={labelClass}>Email Address</label>
+						<input
+							id="inquiry-email"
+							name="email"
+							type="email"
+							required
+							autocomplete="email"
+							placeholder="you@example.com"
+							class={fieldClass}
+						/>
+					</div>
+
+					<div class="sm:col-span-2">
+						<label for="inquiry-message" class={labelClass}>
+							What do you need help with?
+						</label>
+						<textarea
+							id="inquiry-message"
+							name="message"
+							required
+							rows="3"
+							placeholder="Describe the task, problem, or process you want to automate..."
+							class={`${fieldClass} min-h-[5.5rem]`}
+						></textarea>
+					</div>
+
+					<div class="sm:col-span-2">
+						<label for="inquiry-assistance" class={labelClass}>
+							Type of assistance
+						</label>
+						<select
+							id="inquiry-assistance"
+							name="assistance"
+							class={fieldClass}
+						>
+							<option value="">Select one</option>
+							<option value="AI Automation">AI Automation</option>
+							<option value="Workflow Automation">Workflow Automation</option>
+							<option value="CRM &amp; GoHighLevel">CRM &amp; GoHighLevel</option>
+							<option value="Lead Generation">Lead Generation</option>
+							<option value="Virtual Assistance">Virtual Assistance</option>
+							<option value="Other">Other</option>
+						</select>
+					</div>
+
+					<div class="sm:col-span-2">
+						<button type="submit" class="btn btn-primary px-6 py-2.5 text-[0.75rem]">
+							Send Project Inquiry
+							<span aria-hidden="true">→</span>
+						</button>
+					</div>
+				</form>
+
+				<!-- Divider -->
+				<div class="mt-10 border-t border-line/70"></div>
+
+				<!-- Contact information -->
+				<div class="mt-6 grid gap-6 sm:grid-cols-3">
+					<div class="min-w-0">
+						<p class="text-[0.625rem] font-medium tracking-[0.14em] text-mist/40 uppercase">
 							Email
 						</p>
 						<a
 							href={`mailto:${email}`}
-							class="group mt-2 inline-flex items-center gap-2 text-lg font-medium text-mist transition-colors duration-300 hover:text-accent focus-visible:text-accent sm:text-xl"
+							class="group mt-1.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-mist transition-colors duration-300 hover:text-accent focus-visible:text-accent"
 						>
-							{email}
+							<span class="truncate">{email}</span>
 							<svg
-								class="size-4 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+								class="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
 								viewBox="0 0 24 24"
 								fill="none"
 								stroke="currentColor"
@@ -52,62 +196,90 @@ const socials = [
 								aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
 							>
 						</a>
-						<p class="mt-2 text-xs text-mist/35">
-							
-						</p>
 					</div>
 
-					<div class="mt-9 flex flex-col gap-3 sm:flex-row">
-						<a href={`mailto:${email}`} class="btn btn-primary">
-							Send an email
-						</a>
-						<a href="#projects" class="btn btn-ghost">See my projects</a>
-					</div>
-				</div>
-
-				<div class="lg:border-l lg:border-line/70 lg:pl-12">
-					<p class="text-[0.6875rem] font-semibold tracking-[0.16em] text-mist/40 uppercase">
-						Elsewhere
-					</p>
-					<ul class="mt-4 divide-y divide-line/70">
-						{
-							socials.map((social) => (
-								<li>
-									<a
-										href={social.href}
-										class="group flex items-center justify-between gap-4 py-4 transition-colors duration-300 hover:text-mist"
-										aria-label={`${social.label} — placeholder link`}
+					{
+						socials.map((social) => (
+							<div class="min-w-0">
+								<p class="text-[0.625rem] font-medium tracking-[0.14em] text-mist/40 uppercase">
+									{social.label}
+								</p>
+								<a
+									href={social.href}
+									target="_blank"
+									rel="noopener noreferrer"
+									class="group mt-1.5 inline-flex items-center gap-1.5 text-[0.8125rem] font-medium text-mist transition-colors duration-300 hover:text-accent"
+									aria-label={`${social.label} — opens in a new tab`}
+								>
+									<span class="truncate">{social.label}</span>
+									<svg
+										class="size-3.5 shrink-0 transition-transform duration-300 group-hover:translate-x-0.5"
+										viewBox="0 0 24 24"
+										fill="none"
+										stroke="currentColor"
+										stroke-width="1.8"
+										stroke-linecap="round"
+										stroke-linejoin="round"
+										aria-hidden="true"
 									>
-										<span>
-											<span class="block text-[0.875rem] font-medium text-mist">
-												{social.label}
-											</span>
-											<span class="mt-0.5 block text-[0.75rem] text-mist/45">
-												{social.handle}
-											</span>
-										</span>
-										<span class="text-mist/25 transition-all duration-300 group-hover:translate-x-0.5 group-hover:text-accent">
-											<svg
-												class="size-4"
-												viewBox="0 0 24 24"
-												fill="none"
-												stroke="currentColor"
-												stroke-width="1.8"
-												stroke-linecap="round"
-												stroke-linejoin="round"
-												aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"></path></svg
-											>
-										</span>
-									</a>
-								</li>
-							))
-						}
-					</ul>
-					<p class="mt-5 text-xs leading-relaxed text-mist/30">
-						 
-					</p>
+										<path d="M7 17 17 7M8 7h9v9" />
+									</svg>
+								</a>
+							</div>
+						))
+					}
 				</div>
 			</div>
 		</div>
 	</div>
 </section>
+
+<script>
+	const form = document.querySelector<HTMLFormElement>('form[name="project-inquiry"]');
+	const successBox = document.querySelector<HTMLElement>('[data-form-success]');
+	const errorBox = document.querySelector<HTMLElement>('[data-form-error]');
+
+	if (form) {
+		const submitButton = form.querySelector<HTMLButtonElement>('button[type="submit"]');
+		const defaultLabel = submitButton?.textContent?.trim() ?? 'Send';
+
+		const setPending = (pending: boolean) => {
+			if (!submitButton) return;
+			submitButton.disabled = pending;
+			submitButton.textContent = pending ? 'Sending…' : defaultLabel;
+		};
+
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			successBox?.classList.add('hidden');
+			errorBox?.classList.add('hidden');
+
+			const data = new URLSearchParams();
+			new FormData(form).forEach((value, key) => {
+				data.append(key, String(value));
+			});
+
+			setPending(true);
+
+			try {
+				const response = await fetch(window.location.pathname, {
+					method: 'POST',
+					headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+					body: data.toString(),
+				});
+
+				if (!response.ok) {
+					throw new Error(`HTTP ${response.status}`);
+				}
+
+				form.reset();
+				successBox?.classList.remove('hidden');
+			} catch {
+				// Keep the entered values so nothing is lost
+				errorBox?.classList.remove('hidden');
+			} finally {
+				setPending(false);
+			}
+		});
+	}
+</script>

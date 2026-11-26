@@ -14,6 +14,8 @@ export interface Project {
 	title: string;
 	platform: string;
 	category: string;
+	type?: string;
+	thumbnail?: string;
 	summary: string;
 	introduction: string;
 	problem: string;
@@ -33,6 +35,7 @@ export const projects: Project[] = [
 		title: 'BrightSmile Dental Clinic',
 		platform: 'GoHighLevel',
 		category: 'Clinic Operations',
+		thumbnail: '/images/projects/brightsmile/thumb.webp',
 		summary:
 			'A GoHighLevel CRM demonstration for a dental practice, covering enquiry capture, pipeline stages and follow-up tasks.',
 		introduction:
@@ -112,6 +115,7 @@ export const projects: Project[] = [
 		title: 'Northstar Realty',
 		platform: 'GoHighLevel',
 		category: 'Real Estate',
+		thumbnail: '/images/projects/northstar-realty/thumb.webp',
 		summary:
 			'A GoHighLevel CRM demonstration for a real estate team, focused on enquiry capture, contact organisation and follow-up structure.',
 		introduction:
@@ -201,6 +205,7 @@ export const projects: Project[] = [
 		title: 'JobMatch AI Automation',
 		platform: 'n8n',
 		category: 'Workflow Automation',
+		thumbnail: '/images/projects/jobmatch-automation/thumb.webp',
 		summary:
 			'An n8n workflow that matches job seeker profiles against a list of openings and returns the shortlist automatically.',
 		introduction:
@@ -271,6 +276,7 @@ export const projects: Project[] = [
 		title: 'AI Lead Generation & Qualification Automation',
 		platform: 'Make.com',
 		category: 'Lead Generation',
+		thumbnail: '/images/projects/make-lead-generation/thumb.webp',
 		summary:
 			'A Make.com automation for lead generation and qualification, with AI used inside a single connected scenario.',
 		introduction:
@@ -333,6 +339,7 @@ export const projects: Project[] = [
 		title: 'AI Invoice & Receipt Processing Automation',
 		platform: 'Make.com',
 		category: 'Finance Operations',
+		thumbnail: '/images/projects/make-invoice-processing/thumb.webp',
 		summary:
 			'A Make.com automation that processes invoices and receipts, using AI to read the documents and structure the extracted data.',
 		introduction:
@@ -387,6 +394,227 @@ export const projects: Project[] = [
 			'Module-level detail is documented in the scenario itself.',
 			'No live client documents are used.',
 			'No accuracy, time-saving or cost results are claimed.',
+		],
+	},
+	{
+		slug: 'autocad-kiosk',
+		title: 'AutoCAD Kiosk Design',
+		platform: 'AutoCAD',
+		category: 'Technical Drafting',
+		type: 'Academic Project',
+		thumbnail: '/images/projects/autocad-kiosk/thumb.webp',
+		summary:
+			'A kiosk model built in AutoCAD as an academic project, covering 2D layout, 3D views and technical drafting.',
+		introduction:
+			'A demonstration of technical drafting in AutoCAD: a kiosk modelled with a measured layout, organised layers and both 2D and 3D views, produced for an academic brief.',
+		problem:
+			'A kiosk has to fit a defined footprint and be documented clearly enough for someone else to understand. Without a measured drawing, proportions, clearances and panel placement are easy to misjudge.',
+		solution:
+			'A kiosk model built in AutoCAD, starting from a 2D layout and extended into 3D and isometric views so the same design can be checked from more than one angle before it is presented.',
+		steps: [
+			{
+				title: 'Set-up',
+				description:
+					'Drawing units, layers and scale are established before modelling begins.',
+			},
+			{
+				title: '2D layout',
+				description:
+					'The kiosk footprint and internal layout are drawn in 2D with dimensions.',
+			},
+			{
+				title: '3D model',
+				description:
+					'The 2D layout is extended into a 3D model to check proportions and depth.',
+			},
+			{
+				title: 'Presentation',
+				description:
+					'Rendered and isometric views are produced for presentation and review.',
+			},
+		],
+		tools: ['AutoCAD'],
+		screenshots: [
+			{
+				label: '3D view',
+				src: '/images/projects/autocad-kiosk/3D%20view.PNG',
+				alt: '3D view of the AutoCAD kiosk model',
+			},
+			{
+				label: 'Isometric views',
+				src: '/images/projects/autocad-kiosk/Isometric%20views.PNG',
+				alt: 'Isometric views of the AutoCAD kiosk model',
+			},
+			{
+				label: 'Rendered kiosk',
+				src: '/images/projects/autocad-kiosk/rendered%20kiosk.png',
+				alt: 'Rendered presentation view of the AutoCAD kiosk',
+			},
+		],
+		demonstrates: [
+			'A kiosk layout modelled in AutoCAD with consistent dimensions.',
+			'The same design presented as 2D, 3D and isometric views.',
+			'Technical drafting principles applied to an academic brief.',
+		],
+		verification: [
+			'Model and view screenshots — included in the gallery.',
+			'Dimension accuracy — to be documented alongside the drawings.',
+		],
+		takeaways: [
+			'Modelling in 3D after a 2D layout makes proportion problems easier to spot.',
+			'Consistent layers keep technical drawings readable.',
+			'Starting from a measured plan avoids guesswork later in the model.',
+		],
+		limitations: [
+			'Academic project, not a client commission.',
+			'No fabrication, client review or real-world installation.',
+			'No measurements, cost or performance results are claimed.',
+		],
+	},
+	{
+		slug: 'brochure-flyer-design',
+		title: 'Brochure & Flyer Design',
+		platform: 'CorelDRAW',
+		category: 'Graphic Design',
+		type: 'Academic Project',
+		thumbnail: '/images/projects/brochure-flyer-design/thumb.webp',
+		summary:
+			'A brochure and flyer series designed in CorelDRAW as an academic project, covering print-ready layouts and visual hierarchy.',
+		introduction:
+			'A demonstration of print design in CorelDRAW: a brochure and a two-sided flyer laid out for clarity, consistency and presentation.',
+		problem:
+			'Marketing materials have to communicate information quickly and still look consistent in print. Without a clear grid and hierarchy, text and imagery compete for attention and the message gets lost.',
+		solution:
+			'A set of print-oriented layouts built in CorelDRAW, using a consistent grid, a clear type hierarchy and controlled image placement across both the brochure and the flyer.',
+		steps: [
+			{
+				title: 'Set-up',
+				description:
+					'Document size, orientation and print settings are established before layout begins.',
+			},
+			{
+				title: 'Layout',
+				description:
+					'Content is arranged on a grid with a deliberate reading order.',
+			},
+			{
+				title: 'Design',
+				description:
+					'Typography, imagery and colour are applied consistently across the pieces.',
+			},
+			{
+				title: 'Export',
+				description:
+					'Print-ready files are exported for review and presentation.',
+			},
+		],
+		tools: ['CorelDRAW'],
+		screenshots: [
+			{
+				label: 'Brochure layout',
+				src: '/images/projects/brochure-flyer-design/brochure.PNG',
+				alt: 'Brochure layout designed in CorelDRAW',
+			},
+			{
+				label: 'Flyer front',
+				src: '/images/projects/brochure-flyer-design/FLYER%20front.PNG',
+				alt: 'Front side of the flyer design',
+			},
+			{
+				label: 'Flyer back',
+				src: '/images/projects/brochure-flyer-design/flyer%20back.jpg',
+				alt: 'Back side of the flyer design',
+			},
+		],
+		demonstrates: [
+			'Print-oriented layouts built in CorelDRAW.',
+			'Consistent typography and visual hierarchy across two formats.',
+			'A brochure and a two-sided flyer produced for an academic brief.',
+		],
+		verification: [
+			'Layout screenshots — included in the gallery.',
+			'Print-readiness (bleed, resolution) — to be documented.',
+		],
+		takeaways: [
+			'Setting up the document grid first makes layout decisions faster.',
+			'A clear hierarchy matters more than decoration.',
+			'Designing two formats together keeps the visual language consistent.',
+		],
+		limitations: [
+			'Academic project, not a client commission.',
+			'No commercial print run or client review.',
+			'No performance or business results are claimed.',
+		],
+	},
+	{
+		slug: 'social-media-post-samples',
+		title: 'Social Media Post Samples',
+		platform: 'Canva',
+		category: 'Social Media Design',
+		type: 'Design Samples',
+		thumbnail: '/images/projects/social-media-post-samples/thumb.webp',
+		summary:
+			'A set of social media post designs created in Canva, exploring informative, motivational and promotional layouts.',
+		introduction:
+			'A collection of social media post samples designed in Canva, focused on clean layouts, readable typography and clear messaging for feeds.',
+		problem:
+			'Social posts have to communicate quickly in a crowded feed. Without a clear hierarchy, the message and the visual compete and the post gets scrolled past.',
+		solution:
+			'A series of post designs built in Canva, each using a consistent layout approach with a defined focal point, readable type and a clear message.',
+		steps: [
+			{
+				title: 'Message',
+				description: 'Define the point of the post and who it is for.',
+			},
+			{
+				title: 'Layout',
+				description: 'Choose a format and arrange the visual hierarchy.',
+			},
+			{
+				title: 'Design',
+				description: 'Apply typography, colour and imagery consistently.',
+			},
+			{
+				title: 'Review',
+				description: 'Check readability at feed size before exporting.',
+			},
+		],
+		tools: ['Canva'],
+		screenshots: [
+			{
+				label: 'Informative post',
+				src: '/images/projects/social-media-post-samples/Informative%20Post.png',
+				alt: 'Informative social media post design',
+			},
+			{
+				label: 'Motivational post with product placement',
+				src: '/images/projects/social-media-post-samples/Motivational%20Post%20with%20Product%20Placement.png',
+				alt: 'Motivational social media post with product placement',
+			},
+			{
+				label: 'Promotional advertisement post',
+				src: '/images/projects/social-media-post-samples/PromotionalAdvertisement%20Post.png',
+				alt: 'Promotional social media advertisement post',
+			},
+		],
+		demonstrates: [
+			'Three social post layouts produced in Canva.',
+			'Consistent typography and hierarchy across different message types.',
+			'Designs sized and composed for social feeds.',
+		],
+		verification: [
+			'Design samples — included in the gallery.',
+			'Live campaign performance — not measured.',
+		],
+		takeaways: [
+			'A clear focal point makes a post readable at feed size.',
+			'Reusing a layout system keeps a series visually consistent.',
+			'Less text per post usually communicates better.',
+		],
+		limitations: [
+			'Independent design samples, not client work.',
+			'No campaign, engagement or performance data.',
+			'No client approval or commercial use.',
 		],
 	},
 ];

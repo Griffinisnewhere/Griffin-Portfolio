@@ -1,7 +1,4 @@
 ---
-const primaryCta = { label: 'View Projects', href: '#projects' };
-const secondaryCta = { label: 'Contact Me', href: '#contact' };
-
 const nameLines = [
 	{ text: 'Griffin Dwight', accent: false },
 	{ text: 'Ande', accent: true },
@@ -48,28 +45,37 @@ const workflow = [
 const signals = ['Automate', 'Optimize', 'Innovate'];
 ---
 
-<section id="top" class="relative isolate overflow-hidden bg-[#05070a]">
-	<div class="hero-bg pointer-events-none absolute inset-0 -z-40" aria-hidden="true"></div>
+<section id="top" class="relative isolate overflow-hidden bg-[#05070a] min-h-[100svh]">
+	<!-- Deep charcoal/graphite background atmosphere -->
 	<div
-		class="hero-atmosphere pointer-events-none absolute inset-0 -z-30"
+		class="hero-bg pointer-events-none absolute inset-0 -z-50"
 		aria-hidden="true"
-	></div>
-	<div
-		class="hero-particles pointer-events-none absolute inset-0 -z-20 opacity-60"
-		aria-hidden="true"
-	></div>
-	<div
-		class="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-56 bg-gradient-to-t from-[#05070a] via-[#05070a]/70 to-transparent"
-		aria-hidden="true"
+		style="background: radial-gradient(60% 50% at 70% 30%, rgba(13, 19, 33, 0.6), transparent 60%), radial-gradient(50% 40% at 30% 70%, rgba(0, 210, 255, 0.08), transparent 50%), radial-gradient(40% 30% at 80% 85%, rgba(11, 74, 92, 0.5), transparent 50%)"
 	></div>
 
+	<!-- Subtle technical grid pattern -->
 	<div
-		class="shell relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1760px] items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,32fr)_minmax(0,44fr)_minmax(0,24fr)] lg:gap-0 lg:px-12 lg:py-0"
+		class="pointer-events-none absolute inset-0 -z-40 opacity-30"
+		aria-hidden="true"
+		style="background-image: linear-gradient(to right, rgba(0, 210, 255, 0.025) 1px, transparent 1px), linear-gradient(to bottom, rgba(0, 210, 255, 0.025) 1px, transparent 1px); background-size: 4rem 4rem;"
+	></div>
+
+	<!-- Floating neural nodes background -->
+	<div class="pointer-events-none absolute inset-0 -z-30" aria-hidden="true">
+		<div class="neural-node absolute" style="top: 15%; left: 10%; width: 6px; height: 6px; background: rgba(0, 210, 255, 0.4); border-radius: 50%; box-shadow: 0 0 12px rgba(0, 210, 255, 0.6); animation: neural-float 8s ease-in-out infinite;"></div>
+		<div class="neural-node absolute" style="top: 40%; left: 85%; width: 4px; height: 4px; background: rgba(0, 210, 255, 0.3); border-radius: 50%; box-shadow: 0 0 10px rgba(0, 210, 255, 0.5); animation: neural-float 10s ease-in-out infinite reverse;"></div>
+		<div class="neural-node absolute" style="top: 70%; left: 25%; width: 5px; height: 5px; background: rgba(0, 210, 255, 0.35); border-radius: 50%; box-shadow: 0 0 11px rgba(0, 210, 255, 0.55); animation: neural-float 7s ease-in-out infinite;"></div>
+		<div class="neural-connection absolute" style="top: 30%; left: 15%; width: 140px; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 210, 255, 0.15), transparent); animation: neural-pulse 6s ease-in-out infinite;"></div>
+		<div class="neural-connection absolute" style="top: 65%; left: 45%; width: 120px; height: 1px; background: linear-gradient(to right, transparent, rgba(0, 210, 255, 0.1), transparent); animation: neural-pulse 7s ease-in-out infinite reverse;"></div>
+	</div>
+
+	<div
+		class="shell relative z-10 mx-auto grid min-h-[100svh] w-full max-w-[1920px] items-center gap-10 px-6 py-16 sm:px-10 sm:py-20 lg:grid-cols-[minmax(0,32fr)_minmax(0,44fr)_minmax(0,24fr)] lg:gap-0 lg:px-0 lg:py-0"
 	>
-		<!-- Left: branding -->
-		<div class="relative min-w-0 lg:pr-8">
+		<!-- Left: Branding -->
+		<div class="relative min-w-0 lg:pl-[3rem] lg:pr-8">
 			<p
-				class="text-[0.6875rem] font-semibold tracking-[0.3em] text-accent/85 uppercase sm:text-[0.75rem]"
+				class="text-[0.6875rem] font-semibold tracking-[0.3em] text-[#00D2FF]/95 uppercase sm:text-[0.75rem]"
 			>
 				{titleWords.map((word, index) => (
 					<span class="title-word" style={`--i:${index}`}>
@@ -79,11 +85,11 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 			</p>
 
 			<h1
-				class="glitch-name mt-5 text-[clamp(1.9rem,4.4vw,2.8rem)] leading-[0.94] font-semibold tracking-[-0.035em] uppercase"
+				class="glitch-name mt-5 text-[clamp(1.9rem,4.4vw,2.8rem)] leading-[0.94] font-semibold tracking-[-0.035em] uppercase text-mist"
 			>
 				<span class="glitch-base">
 					{nameLines.map((line) => (
-						<span class={`block ${line.accent ? 'text-accent' : 'text-mist'}`}>
+						<span class={`block ${line.accent ? 'text-[#00D2FF]' : 'text-mist'}`}>
 							{line.text}
 						</span>
 					))}
@@ -96,7 +102,7 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 							style={`clip-path:${slice.clip};--dx:${slice.dx};--i:${index}`}
 						>
 							{nameLines.map((line) => (
-								<span class={`block ${line.accent ? 'text-accent' : 'text-mist'}`}>
+								<span class={`block ${line.accent ? 'text-[#00D2FF]' : 'text-mist'}`}>
 									{line.text}
 								</span>
 							))}
@@ -116,16 +122,16 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 			</p>
 
 			<div class="mt-8 flex flex-row flex-wrap gap-2.5 sm:gap-3">
-				<a href={primaryCta.href} class="btn btn-primary cta-item">
-					{primaryCta.label}
+				<a href="#contact" class="btn btn-primary cta-item">
+					Contact Me
 				</a>
-				<a href={secondaryCta.href} class="btn btn-ghost cta-item">{secondaryCta.label}</a>
+				<a href="#projects" class="btn btn-ghost cta-item">View My Projects</a>
 			</div>
 
 			<button
 				type="button"
 				data-replay
-				class="mt-6 inline-flex items-center gap-2 rounded-md px-1 py-1 text-[0.6875rem] font-medium tracking-[0.14em] text-mist/35 uppercase transition-colors duration-300 hover:text-accent"
+				class="mt-6 inline-flex items-center gap-2 rounded-md px-1 py-1 text-[0.6875rem] font-medium tracking-[0.14em] text-mist/35 uppercase transition-colors duration-300 hover:text-[#00D2FF]"
 			>
 				<svg
 					class="size-3.5"
@@ -138,11 +144,11 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 					aria-hidden="true"
 					><path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 4v5h5"></path></svg
 				>
-				Replay intro
+				Replay Intro
 			</button>
 		</div>
 
-		<!-- Centre: globe + portrait -->
+		<!-- Centre: Globe + Portrait -->
 		<div class="relative min-w-0">
 			<div
 				class="pointer-events-none absolute top-[46%] left-1/2 -z-10 aspect-square w-[104%] -translate-x-1/2 -translate-y-1/2"
@@ -170,17 +176,17 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 				alt="Portrait of Griffin Dwight Ande"
 				width="1161"
 				height="1355"
-				class="hero-portrait relative z-10 mx-auto h-auto w-full object-contain object-bottom"
+				class="hero-portrait relative z-10 mx-auto h-auto w-full object-contain object-bottom drop-shadow([0_0_64px_rgba(0,210,255,0.45)])"
 			/>
 		</div>
 
-		<!-- Right: workflow interface -->
+		<!-- Right: Workflow Interface -->
 		<div class="flex min-w-0 flex-col gap-6 lg:pt-20 lg:pr-12">
 			<div
 				class="holo-panel w-full max-w-[19rem] p-5 lg:ml-auto lg:w-full lg:max-w-[17rem]"
 				aria-hidden="true"
 			>
-				<p class="text-[0.5625rem] font-semibold tracking-[0.18em] text-accent/80">
+				<p class="text-[0.5625rem] font-semibold tracking-[0.18em] text-[#00D2FF]/80">
 					Automation Workflow
 				</p>
 
@@ -189,14 +195,14 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 						workflow.map((item, index) => (
 							<li class="flex items-center gap-2.5">
 								<span class="holo-node workflow-node" style={`--i:${index}`} />
-								<span class="font-mono text-[0.5625rem] text-accent/55">
+								<span class="font-mono text-[0.5625rem] text-[#00D2FF]/55">
 									{item.step}
 								</span>
 								<span class="min-w-0 flex-1 truncate text-[0.6875rem] text-mist/70">
 									{item.label}
 								</span>
 								<svg
-									class="size-3.5 shrink-0 text-accent/55"
+									class="size-3.5 shrink-0 text-[#00D2FF]/55"
 									viewBox="0 0 24 24"
 									fill="none"
 									stroke="currentColor"
@@ -217,7 +223,7 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 					signals.map((signal, index) => (
 						<p
 							class="text-[0.625rem] font-semibold tracking-[0.42em] uppercase"
-							style={`color:rgba(69,230,242,${(0.75 - index * 0.22).toFixed(2)})`}
+							style={`color:rgba(0,210,255,${(0.75 - index * 0.22).toFixed(2)})`}
 						>
 							{signal}
 						</p>
@@ -226,19 +232,16 @@ const signals = ['Automate', 'Optimize', 'Innovate'];
 			</div>
 		</div>
 	</div>
+
+		<script>
+		const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+		const replayButton = document.querySelector('[data-replay]');
+
+		const replay = () => {
+			if (reduceMotion.matches) return;
+			document.dispatchEvent(new CustomEvent('hero-replay'));
+		};
+
+		replayButton?.addEventListener('click', replay);
+	</script>
 </section>
-
-<script>
-	const stage = document.querySelector<HTMLElement>('[data-scroll-stage]');
-	const replayButton = document.querySelector<HTMLButtonElement>('[data-replay]');
-	const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-	const replay = () => {
-		if (!stage || reduceMotion.matches) return;
-		stage.classList.add('anim-replay');
-		void stage.offsetWidth;
-		stage.classList.remove('anim-replay');
-	};
-
-	replayButton?.addEventListener('click', replay);
-</script>
